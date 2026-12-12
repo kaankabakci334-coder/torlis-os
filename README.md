@@ -1,0 +1,70 @@
+Torlis os
+
+Torlis OS, Debian 12 "Bookworm" depolarını temel alarak geliştirilmiş, KDE Plasma ve GNOME masaüstü ortamlarını destekleyen bir Linux tabanlı işletim sistemidir. Canlı ISO kalıbı olarak dağıtılan sistem, kurulum adımından önce donanım uyumluluğunu test etmeyi ve kullanıcıya güçlü bir sistem kurtarma altyapısı, performans odaklı optimizasyonlar ve oyun dostu bir yapı sunmayı hedefler. Türkiye'de geliştirilmekte olan Torlis OS, Türkçe arayüz desteğiyle birlikte yerel kullanıcılara özelleştirilmiş bir deneyim sunmaktadır. Sistem, düşük donanımlı bilgisayarlarda bile verimli çalışabilmesi için optimize edilmiştir ve işletim sistemi boşta iken RAM tüketimi 700 MB ile 1 GB arasında kalır.
+
+<img width="1919" height="1011" alt="Ekran görüntüsü 2026-11-28 201326" src="https://github.com/user-attachments/assets/63f1eee7-c37a-46af-a496-064ba9a14b57" />
+
+<img width="1919" height="1012" alt="Ekran görüntüsü 2026-11-07 121012" src="https://github.com/user-attachments/assets/11844853-5ab1-41f7-bbb2-bdd77907533e" />
+
+Sürüm 1.2'de sistemin kararlılığı ve kurtarma yetenekleri büyük ölçüde geliştirilmiştir. Sistem dosyası bozulması, çekirdek hatası veya önyükleme sorunları gibi durumlarda kullanıcının müdahale edebilmesi için bir kernel panik ekranı eklenmiştir. Bu ekran, sistem açılmadığında RAM üzerinde çalışan bir arayüz sunarak kullanıcıyı bilgilendirir ve kurtarma seçenekleri açar. Aynı sürümde bir "Kurtarma Menüsü" de devreye alınmıştır. Bu menü sayesinde fsck dosya sistemi denetimi, bozuk paket onarımı, GRUB önyükleyici onarımı, initramfs yeniden oluşturma ve kullanıcı şifre sıfırlama gibi işlemler tek bir arayüzden gerçekleştirilebilmektedir. Ayrıca kurulum sırasında kullanıcıya hangi yazılımların yükleneceği konusunda seçim yapma imkanı sunan bir uygulama seçici eklenmiştir.
+
+
+Sürüm 1.3 ise performans ve kullanıcı deneyimi üzerine yoğunlaşmıştır. CachyOS'dan esinlenen hızlı ve görsel bir Plymouth açılış animasyonu eklenmiştir. Bu animasyon, açılış sırasında sistemin ne kadar ilerlediğini gösteren bir ilerleme çubuğu ve dönen logo ile kullanıcıya profesyonel bir görünüm sunar. Aynı zamanda sistemin açılış süresinin kısaltılması, gereksiz arka plan işlemlerinin kapatılması ve donanıma uygun optimizasyonlarla sistem daha hızlı yanıt vermesini sağlamıştır. Oyun severlere yönelik olarak bir "Oyun Karşılama Ekranı" eklenmiştir. Bu ekran, Steam, Lutris, GameMode, MangoHud gibi oyun platformları ve araçlarının kolayca yüklenebilmesini sağlar. Yazılım seçici bölümü ise ofis, internet, medya, oyun, geliştirici ve güvenlik kategorilerinde kullanıcının istediği paketleri kurulum esnasında seçmesini mümkün kılar. Bu sürümde sistemin boşta kalırken RAM tüketiminin 700 MB ile 1 GB arasında tutulması hedeflenmiş ve başarıyla gerçekleştirilmiştir.
+
+
+Masaüstü Ortamları
+Torlis OS, kullanıcılara iki farklı masaüstü ortamı seçeneği sunmaktadır:
+
+KDE Plasma (Varsayılan)
+Sistem varsayılan olarak KDE Plasma masaüstü ortamını kullanır. Breeze Koyu Tema ile modern ve göz yormayan bir görünüm sunulur. Animasyonlar varsayılan olarak kapalı tutularak, özellikle sanal makineler ve eski donanımlar üzerinde sistemin daha akıcı çalışması sağlanmıştır. SDDM oturum yöneticisi ile otomatik giriş yapılandırılabilir ve kullanıcı sisteme hızlıca erişebilir. Masaüstü etkileri (kompozitör) varsayılan olarak devre dışı bırakılmıştır, bu sayede eski ekran kartlarında sistem daha hızlı yanıt verir.
+
+GNOME (İsteğe Bağlı)
+Kullanıcılar isteğe bağlı olarak GNOME masaüstü ortamını da yükleyebilir veya kurulum sırasında seçebilir. GNOME, sade ve modern bir arayüz sağlar. GNOME Shell ile düzenli bir iş akışı sunulur ve Uzantılar (Extensions) aracılığıyla işlevsellik genişletilebilir. GNOME seçimi, minimalist bir masaüstü tercih eden kullanıcılar için idealdir. Her iki masaüstü ortamı da Türkçe dil desteğiyle tamamen kullanılabilir.
+
+
+Sistem Kurtarma ve Güvenlik
+Torlis OS'nin en güçlü yanlarından biri, sistem bozulması durumunda kullanıcıya sunduğu kurtarma araçlarıdır. Kernel panik ekranı, sistem dosyası bozulduğunda veya çekirdek hatası verdiğinde RAM üzerinde çalışan bir arayüzle kullanıcıyı bilgilendirir. Kullanıcı bu ekrandan sistemi yeniden başlatabilir, kurtarma kabuğuna geçebilir veya GRUB menüsünden eski bir çekirdeği seçebilir.
+
+Kurtarma Menüsü ise fsck dosya sistemi denetimi, bozuk paket onarımı (dpkg ve apt ile), GRUB onarımı, initramfs yeniden oluşturma, kullanıcı verileri yedekleme ve geri yükleme, kullanıcı şifre sıfırlama, başarısız servisleri temizleme, ağ servisini yeniden başlatma ve root komut istemi gibi işlemleri tek bir masaüstü uygulaması üzerinden sunar.
+
+Güvenlik方面da UFW güvenlik duvarı varsayılan olarak yapılandırılmış durumdadır. MELES Browser adlı gizlilik odaklı web tarayıcısı, reklam engelleyici ve Tor modu desteğiyle kullanıcının internet gizliliğini korumayı amaçlamaktadır.
+
+Performans Optimizasyonu ve Düşük Kaynak Tüketimi
+Torlis OS, sistem kaynaklarının verimli kullanılmasına yönelik birçok optimizasyon içerir. zRAM ile sıkıştırılmış bellek takası kullanılarak fiziksel RAM verimli yönetilir. Swappiness değeri düşük tutularak diske yazma işlemleri azaltılır. CPU governor "performance" modunda çalıştırılarak işlemci maksimum performansta tutulur. Ağ에서는 BBR köşüntü kontrol algoritması kullanılarak internet bağlantısı daha hızlı ve kararlı hale getirilir. Disk I/O zamanlayıcıları ise donanım türüne göre optimize edilmiştir: NVMe disklerde "none", SSD'lerde "mq-deadline", HDD'lerde ise "bfq" zamanlayıcıları kullanılır.
+
+Sistem boşta iken RAM tüketimi 700 MB ile 1 GB arasında tutulmuştur. Bu, özellikle eski bilgisayarlara ve sanal makinelere oldukça uygun bir değerdir. earlyoom servisi ise RAM'in tamamen bitmesi durumunda en çok kaynak tüketen işlemi kapatarak sistemin donmasını önler.
+
+<img width="1916" height="1011" alt="Ekran görüntüsü 2026-12-07 175728" src="https://github.com/user-attachments/assets/c1bd0e61-2c3c-4160-b485-83e2eb2f68dd" />        <img width="1919" height="1017" alt="Ekran görüntüsü 2026-11-07 122345" src="https://github.com/user-attachments/assets/bcbafa6c-84ac-4c24-979b-9f5dce73738c" />
+
+Yazılım ve Uygulama Desteği
+Sistem, ofis yazılımları (LibreOffice), internet tarayıcıları (Firefox, Chromium), medya oynatıcıları (VLC, OBS Studio), görüntü düzenleme araçları (GIMP), geliştirici araçları (Visual Studio Code, Git, Python) ve güvenlik araçları (Nmap, Wireshark) gibi geniş bir yazılım yelpazesini destekler. Kurulum sırasında kullanıcı hangi grupların yükleneceği konusunda seçim yapabilir. Ayrıca oyun kullanıcıları için Steam, Lutris, Wine, DXVK, GameMode ve MangoHud gibi araçlar kolayca yüklenebilmektedir.
+
+<img width="1919" height="1001" alt="Ekran görüntüsü 2026-12-07 175329" src="https://github.com/user-attachments/assets/46f35193-0713-4cec-b19a-e7eb09c2c960" />
+
+Diğer İşletim Sistemleriyle Karşılaştırma
+Aşağıdaki tabloda Torlis OS, bazı popüler işletim sistemleri ile karşılaştırılmıştır:
+
+Özellik	Torlis OS 1.3 (KDE Plasma)	Torlis OS 1.3 (GNOME)	Ubuntu 24.04 LTS	Fedora 41	Linux Mint 22	Windows 11
+Taban	Debian 12	Debian 12	Debian	Rawhide/Fedora	Ubuntu 24.04	Windows NT
+Masaüstü	KDE Plasma	GNOME	GNOME	GNOME	Cinnamon	Windows Shell
+Paket Yöneticisi	APT	APT	APT	DNF	APT	Microsoft Store / EXE
+Canlı Ortam	Evet	Evet	Evet	Evet	Hayır	
+Kurtarma Menüsü	Gelişmiş	Gelişmiş	Sınırlı	Sınırlı	Temel	Windows Kurtarma Ortamı
+Oyun Desteği	Steam, Lutris, Wine, GameMode	Steam, Lutris, Wine, GameMode	Steam, Wine	Steam, Wine	Steam, Wine	Yerel DirectX 12
+Türkçe Arayüz	Varsayılan	Varsayılan	Seçilebilir	Seçilebilir	Seçilebilir	Varsayılan
+Boşta RAM Tüketimi	700 MB - 1 GB	800 MB - 1.1 GB	1.5 GB - 2 GB	1 GB - 1.5 GB	800 MB - 1.2 GB	3 GB - 5 GB
+Lisans	Çoklu (Açık Kaynak)	Çoklu (Açık Kaynak)	Açık Kaynak	Açık Kaynak	Açık Kaynak	Mülkiyetli
+Ücret	Ücretsiz	Ücretsiz	Ücretsiz	Ücretsiz	Ücretsiz	Ücretli
+
+Teknik Mimarisi
+Torlis OS, x86_64 (amd64) mimarisi için derlenmiş olup, APT paket yöneticisiyle dpkg tabanlı paketleri kullanır. Sabit diske kurulumu Calamares kurulum sihirbazı ile gerçekleştirilir. Sistem, canlı ortamdan doğrudan diske kopyalanabilen bir squashfs dosya sistemi kullanır.
+
+Önyükleme aşamasında GRUB 2 kullanılır. UEFI sistemlerde shim ile Secure Boot desteği sağlanır, BIOS sistemler ise i386-pc GRUB modülüyle önyükleme yapılır. Çekirdek panik durumlarında initramfs üzerinde çalışan özel bir hata ekranı devreye girer ve kullanıcıya kurtarma seçenekleri sunar.
+
+Sistem hafızasında zRAM kullanılarak sıkıştırılmış bellek takası oluşturulur. Bu sayede fiziksel RAM belli bir oranda sanal olarak genişletilmiş olur ve yoğun işlem yüklerinde sistem donma riski azaltılır. earlyoom servisi ise RAM'in tamamen bitmesi durumunda en çok kaynak tüketen işlemi kapatarak sistemin kiletlenmesini önler.
+
+
+<img width="1913" height="978" alt="Ekran görüntüsü 2026-12-07 175227" src="https://github.com/user-attachments/assets/fa465d60-2d72-48f9-8939-3694846b63e1" />         <img width="1915" height="1006" alt="Ekran görüntüsü 2026-11-28 201140" src="https://github.com/user-attachments/assets/28de4404-46c6-4ce4-84aa-e37c7bcbc65c" />
+
+Oyun ve Çoklu Ortim Desteği
+Torlis OS, oyun kullanıcılarına özel bir yer ayırmaktadır. Steam, Lutris ve Heroic Games Launcher gibi oyun platformları kolayca yüklenebilmektedir. Wine ve DXVK sayesinde Windows oyunları ve uygulamaları Linux üzerinde çalıştırılabilir. GameMode, oyun açıldığında sistem kaynaklarını oyun için optimize ederken, MangoHud ekran üstünde FPS ve sıcaklık bilgilerini gösterir. Bu özellikler, Torlis OS'nin sadece masaüstü kullanımı için değil, aynı zamanda oyun platformu olarak da kullanılabilir olmasını sağlar.
