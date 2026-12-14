@@ -73,3 +73,94 @@ iso yu indirmek için bunu  tarayıcınıza atın  https://huggingface.co/datase
 
 
 
+
+| Uygulama / Komut | Amaç ve Özellikler |
+| --- | --- |
+| MELES Browser 4.0 (`meles-browser`) | PyQt5 WebEngine tabanlı, gizlilik odaklı web tarayıcısı. Dahili reklam/izleyici engelleyici (`DNT`, `Sec-GPC`, özel `blocklist.txt`), otomatik HTTPS yükseltme, gizli pencere ve tek tıkla Tor (`--tor`) yönlendirmesi içerir. |
+| Torlis Telefon Bağlantısı (`torlis-phone-connect`) | Telefon ile bilgisayar arasında köprü kuran özel Python/Tkinter uygulaması. Wi-Fi (KDE Connect) ve USB Android (ADB) üzerinden çalışır; `qrencode` ile QR eşleştirme, gelen arama/bildirim takibi, doğrudan SMS gönderme, pano paylaşımı, dosya aktarımı ve USB üzerinden ekran görüntüsü alma sunar. |
+| Torlis Güncelleme & Paket Merkezi (`torlis-updater`) | Kullanıcıların arama çubuğundan `apt-cache` ile istedikleri Debian paketini arayıp tek tıkla kurabilmesini/kaldırabilmesini sağlar. Alt bölümdeki Sistemi Güncelle düğmesi doğrudan `deb.debian.org` ve `security.debian.org` resmi depolarından sistem ve güvenlik yamalarını indirir. |
+| Torlis Karşılama Ekranı (`torlis-hosgeldin`) | Canlı oturumda kullanıcıyı karşılar; işletim sisteminin amacını, kurulu bileşenleri ve hızlı araç kısayollarını tek ekranda sunar. |
+| Uygulama Mağazası & Flatpak Kurucu (`torlis-store`, `torlis-flatpak-setup`) | Sistem paketleri için KDE Discover'ı açar; oyun ve medya dünyası için Flathub üzerinden Heroic Games Launcher, Bottles, ProtonUp-Qt, Discord, Spotify, OBS Studio, Flatseal, VS Code kurulumunu kolaylaştırır. |
+
+<img width="1918" height="1012" alt="Ekran görüntüsü 2026-12-07 175500" src="https://github.com/user-attachments/assets/ff96ae69-2846-4ba2-9fc4-430bf04c024f" />
+
+
+| Uygulama / Komut | Amaç ve Özellikler |
+| --- | --- |
+| Torlis Araç Kutusu (`torlis-tools`) | MX Linux araçlarına benzer şekilde tüm Torlis ve sistem yardımcılarını (sürücü, kurtarma, disk, ağ, oyun modu, temizlik, izleme) 25 düğmeli tek bir panelde toplar. |
+| Sürücü Yöneticisi (`torlis-driver-manager`) | NVIDIA (DKMS + 32-bit Vulkan + PAT desteği), AMD ve Intel ekran kartı sürücülerini canlı günlük çıktısıyla tek tıkla kurar, onarır veya `nouveau` sürücüsüne geri döner. |
+| Gelişmiş Ayarlar & Hızlı DNS (`torlis-advanced-settings`, `torlis-dns`) | Güç profilleri (`performance` / `balanced` / `power-saver`), oyun modu, `vm.swappiness`, SSD TRIM, tek tıkla Cloudflare / AdGuard / Quad9 DNS, CPU `mitigations` aç/kapa, UFW güvenlik duvarı ve KDE Plasma tema/animasyon ayarlarını yönetir. |
+| Önyükleme Yöneticisi (`torlis-boot-manager`) | `efibootmgr` ile UEFI önyükleme sırasını düzenler, Secure Boot durumunu gösterir ve `torlis-grub-edit` aracılığıyla GRUB bekleme süresi, varsayılan giriş ve tema ayarlarını değiştirir. |
+| Sistem Temizleyici (`torlis-cleaner`) | APT paket önbelleğini, eski `journalctl` günlüklerini, `/tmp` artıklarını ve kullanıcı küçük resim önbelleğini güvenle temizler. |
+| Donanım & İzleme Araçları (`torlis-hw-report`, `btop`, `nvtop`, `Conky`) | Masaüstüne tam donanım ve `dmesg` hata raporu (`torlis-donanim-raporu.txt`) üretir; CPU/RAM/GPU kullanımını canlı izler. |
+
+
+| Bileşen | Amaç ve Özellikler |
+| --- | --- |
+| Torlis Kurulum Özelleştirici (`torlis-installer` + `torliscustomize`) | Calamares başlamadan önce açılan 3 sekmeli ve tikli (`[✓]`) sihirbazdır. Kullanıcıya Yazılım & Uygulamalar, Oyun & Entegrasyonları ve Torlis GPU/CPU/RAM Optimizasyonu bölümlerinde tam kontrol verir; tiksiz bırakılan uygulamaları kurulum sırasında hedef diskten temizler. |
+| Mavi Kurulum Oturumu (`torlis-installer-session`, `torlis-boot-mode`) | ISO'dan Kurulum seçildiğinde ağır masaüstü servislerini yüklemeden doğrudan şık mavi arka planda kurulum sihirbazını açar; istenirse üst çubuktan (`torlis-installer-bar`) tek tıkla tam KDE Plasma canlı masaüstüne geçilebilir. |
+
+
+| Uygulama / Komut | Amaç ve Özellikler |
+| --- | --- |
+| Veri & Sistem Kurtarma Merkezi (`torlis-recovery`) | Sistem dosyaları veya önyükleme bozulduğunda bozuk disk bölümünü bağlayıp `/home/*` kullanıcı verilerini (Masaüstü, Belgeler, İndirilenler, Resimler vb.) `rsync` ile USB/harici diske kurtarır. Ayrıca bozuk sistem üzerinde `chroot` ile `dpkg --verify`, `fsck`, GRUB/UEFI onarımı, `initramfs` yenileme ve parola sıfırlama yapar. |
+| Konsol Kurtarma Menüsü (`torlis-recovery-cli`) | `rescue.target` veya `emergency.target` modunda root hesabı kilitli olsa bile kilitlenmeden çalışan Türkçe terminal kurtarma menüsüdür. |
+| Acil Kurtarma Komutu (`torlis-panic`) | Masaüstünden çalıştırıldığında `torlis-recovery` arayüzünü, grafik ortam yoksa Torlis Kernel Panic bilgi ekranının ardından `torlis-recovery-cli` menüsünü açar. |
+| Onarım Merkezi (`torlis-repair`) | Yarım kalmış APT işlemlerini düzeltme, NVIDIA DKMS yeniden derleme, NetworkManager/PipeWire servislerini yeniden başlatma ve KDE masaüstü düzenini sıfırlama işlemlerini sunar. |
+
+<img width="1919" height="1008" alt="Ekran görüntüsü 2026-11-07 121049" src="https://github.com/user-attachments/assets/059ab10d-8d87-479a-8d6a-616643284cb8" />
+
+
+| Dosya / Dizin Yolu | Görevi ve Açıklaması |
+| --- | --- |
+| `/usr/bin/torlis-hosgeldin` | İlk açılış Karşılama Merkezi (Tkinter). |
+| `/usr/bin/torlis-tools` | Torlis Araç Kutusu (MX Tools tarzı 25 araçlık merkez). |
+| `/usr/bin/torlis-updater` | Güncelleme & Paket Merkezi (APT arama çubuğu + Debian resmi güncelleme). |
+| `/usr/bin/torlis-phone-connect` | Torlis Telefon Bağlantısı (Wi-Fi KDE Connect + USB ADB + QR). |
+| `/usr/bin/torlis-driver-manager` | Ekran Kartı Sürücü Yöneticisi (NVIDIA DKMS / AMD / Intel). |
+| `/usr/bin/torlis-advanced-settings` | Gelişmiş Ayarlar (Güç, DNS, CPU Mitigations, UFW, Tema). |
+| `/usr/bin/torlis-boot-manager` | UEFI & GRUB Önyükleme Yöneticisi. |
+| `/usr/bin/torlis-cleaner` | Sistem Temizleyici (APT, journalctl, `/tmp`, küçük resim önbelleği). |
+| `/usr/bin/torlis-repair` | Onarım Merkezi (Tek tıkla servis, DKMS, initramfs, ağ/ses onarımı). |
+| `/usr/bin/torlis-recovery` | Veri & Sistem Kurtarma Merkezi (GUI dosya kurtarma + `chroot` onarım). |
+| `/usr/bin/torlis-recovery-cli` | TTY Konsol Kurtarma Menüsü (`rescue` / `emergency` modları için). |
+| `/usr/bin/torlis-panic` | Acil kurtarma tetikleyicisi (GUI veya TTY kurtarma menüsüne gider). |
+| `/usr/bin/torlis-panic-preview` | Torlis Kernel Panic ekranı önizleme aracı. |
+| `/usr/bin/torlis-installer` | 3 sekmeli tikli (Yazılım / Oyun / Optimizasyon) kurulum seçici + Calamares. |
+| `/usr/bin/torlis-installer-session` | Mavi Kurulum Oturumu yöneticisi (Openbox + Calamares). |
+| `/usr/bin/torlis-recovery-session` | Canlı ISO Kurtarma Oturumu yöneticisi. |
+| `/usr/bin/torlis-game-boost` | CPU/GPU oyun performans modu aç/kapa aracı. |
+| `/usr/bin/torlis-flatpak-setup` | Flathub önerilen uygulama kurucusu (Heroic, Bottles, Discord vb.). |
+| `/usr/bin/torlis-dns` | Tek tıkla DNS değiştirici (Cloudflare, AdGuard, Quad9, Otomatik). |
+| `/usr/bin/torlis-hw-report` | Masaüstüne ayrıntılı donanım ve `dmesg` raporu oluşturucu. |
+| `/usr/bin/torlis-wallpaper` | KDE Plasma duvar kağıdı seçici. |
+| `/usr/bin/torlis-store` | KDE Discover uygulama mağazası başlatıcısı. |
+| `/usr/bin/torlis-notify` | Masaüstü bildirim gönderici. |
+| `/usr/bin/torlis-usb-listener` | USB tak/çıkar ses ve bildirim dinleyicisi. |
+| `/usr/bin/torlis-fix-bootlabel` | Kurulum sonrası UEFI girdisini `Torlis OS` olarak düzenler. |
+| `/usr/bin/meles-browser` | MELES Browser 4.0 (gizlilik, reklam engelleyici, Tor modlu tarayıcı). |
+| `/usr/lib/torlis/torlis-boot-mode` | Live açılışta Kurulum / Kurtarma / KDE Plasma oturum seçici. |
+| `/usr/lib/torlis/torlis-grub-edit` | `/etc/default/grub` güvenli düzenleyicisi. |
+| `/usr/lib/torlis/torlis-installer-bar` | Kurulum/kurtarma oturumu üst kontrol çubuğu. |
+| `/usr/lib/x86_64-linux-gnu/calamares/modules/torliscustomize/` | Calamares özel Python modülü (tikli yazılım/oyun/optimizasyon uygular). |
+| `/usr/share/backgrounds/torlis/` | 8 özel tasarım duvar kağıdı + mavi kurulum arka planı. |
+| `/usr/share/plymouth/themes/torlis-boot/` | `Torlis Minimal Dark` (CachyOS tarzı saf siyah açılış teması). |
+| `/usr/share/pixmaps/torlis-logo.png` | Torlis OS resmi logosu. |
+| `/usr/share/xsessions/` | `torlis-installer.desktop` & `torlis-recovery.desktop` oturum tanımları. |
+| `/boot/grub/themes/torlis/` | UEFI/BIOS Boot Menu görünümlü GRUB teması (9-patch çerçeve). |
+| `/etc/calamares/` | Calamares markalama (`stylesheet.qss`, `show.qml`) ve modül ayarları. |
+| `/etc/sysctl.d/99-cachyos-torlis-performance.conf` | RAM, CPU zamanlayıcı ve TCP BBR ağ optimizasyonları. |
+| `/etc/environment.d/90-torlis-gaming.conf` | NVIDIA/AMD/Intel GPU shader önbelleği, RADV GPL, Wine ESYNC/FSYNC. |
+| `/etc/default/grub.d/99-torlis.cfg` | Kurulum sonrası GRUB Boot Menu temasını koruyan yapılandırma. |
+| `/etc/grub.d/45_torlis_bootmenu` | Kurulu GRUB ekranına Kurtarma, UEFI Ayarları, Yeniden Başlat ekler. |
+| `/etc/initramfs-tools/scripts/panic/torlis-panic` | Başlatma hatası / Kernel Panic bilgilendirme betiği. |
+| `/etc/systemd/system/cachyos-cpu-governor.service` | Açılışta CPU Governor ve P-State EPP performans ayarı. |
+| `/etc/systemd/system/torlis-boot-mode.service` | Canlı ISO açılış modu yönlendiricisi. |
+| `/etc/systemd/system/torlis-nvidia-dkms.service` | Çekirdek güncellemesinde NVIDIA DKMS modülü güvenlik kontrolü. |
+
+| Uygulama / Komut | Amaç ve Özellikler |
+| --- | --- |
+| Veri & Sistem Kurtarma Merkezi (`torlis-recovery`) | Sistem dosyaları veya önyükleme bozulduğunda bozuk disk bölümünü bağlayıp `/home/*` kullanıcı verilerini (Masaüstü, Belgeler, İndirilenler, Resimler vb.) `rsync` ile USB/harici diske kurtarır. Ayrıca bozuk sistem üzerinde `chroot` ile `dpkg --verify`, `fsck`, GRUB/UEFI onarımı, `initramfs` yenileme ve parola sıfırlama yapar. |
+| Konsol Kurtarma Menüsü (`torlis-recovery-cli`) | `rescue.target` veya `emergency.target` modunda root hesabı kilitli olsa bile kilitlenmeden çalışan Türkçe terminal kurtarma menüsüdür. |
+| Acil Kurtarma Komutu (`torlis-panic`) | Masaüstünden çalıştırıldığında `torlis-recovery` arayüzünü, grafik ortam yoksa Torlis Kernel Panic bilgi ekranının ardından `torlis-recovery-cli` menüsünü açar. |
+| Onarım Merkezi (`torlis-repair`) | Yarım kalmış APT işlemlerini düzeltme, NVIDIA DKMS yeniden derleme, NetworkManager/PipeWire servislerini yeniden başlatma ve KDE masaüstü düzenini sıfırlama işlemlerini sunar. |
