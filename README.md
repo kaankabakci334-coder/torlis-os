@@ -111,6 +111,7 @@ iso yu indirmek için bunu  tarayıcınıza atın  https://huggingface.co/datase
 <img width="1919" height="1008" alt="Ekran görüntüsü 2026-11-07 121049" src="https://github.com/user-attachments/assets/059ab10d-8d87-479a-8d6a-616643284cb8" />
 
 
+
 | Dosya / Dizin Yolu | Görevi ve Açıklaması |
 | --- | --- |
 | `/usr/bin/torlis-hosgeldin` | İlk açılış Karşılama Merkezi (Tkinter). |
