@@ -70,6 +70,8 @@ Oyun ve Çoklu Ortim Desteği
 Torlis OS, oyun kullanıcılarına özel bir yer ayırmaktadır. Steam, Lutris ve Heroic Games Launcher gibi oyun platformları kolayca yüklenebilmektedir. Wine ve DXVK sayesinde Windows oyunları ve uygulamaları Linux üzerinde çalıştırılabilir. GameMode, oyun açıldığında sistem kaynaklarını oyun için optimize ederken, MangoHud ekran üstünde FPS ve sıcaklık bilgilerini gösterir. Bu özellikler, Torlis OS'nin sadece masaüstü kullanımı için değil, aynı zamanda oyun platformu olarak da kullanılabilir olmasını sağlar.
 
 sürüm ismi torlis os 1.3-kde-plasma  https://huggingface.co/datasets/qwer324567/torlis-os/resolve/main/torlis%20os%201.3%20kde-plasma.iso?download=true
+
+
 sürüm ismi torlis os 1.2-kde-plasma  linki https://huggingface.co/datasets/qwer324567/torlis-os/resolve/main/torlis-os%201.2-kde-plasma.iso?download=true
 
 
