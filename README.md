@@ -70,3 +70,64 @@ Oyun ve Çoklu Ortim Desteği
 Torlis OS, oyun kullanıcılarına özel bir yer ayırmaktadır. Steam, Lutris ve Heroic Games Launcher gibi oyun platformları kolayca yüklenebilmektedir. Wine ve DXVK sayesinde Windows oyunları ve uygulamaları Linux üzerinde çalıştırılabilir. GameMode, oyun açıldığında sistem kaynaklarını oyun için optimize ederken, MangoHud ekran üstünde FPS ve sıcaklık bilgilerini gösterir. Bu özellikler, Torlis OS'nin sadece masaüstü kullanımı için değil, aynı zamanda oyun platformu olarak da kullanılabilir olmasını sağlar.
 
 iso yu indirmek için bunu  tarayıcınıza atın  https://huggingface.co/datasets/qwer324567/torlis-os/resolve/main/torlis%20os%201.3%20kde-plasma.iso?download=true
+
+
+
+torlis-os/
+├── build-torlis.sh                              # ISO derleme ana betiği (debootstrap + chroot + mksquashfs + xorriso)
+└── README.md                                    # Bu dosya (GitHub proje ve uygulama dokümantasyonu)
+
+# build-torlis.sh tarafından üretilen ISO ve kurulu sistem içi Torlis OS bileşenleri:
+torlis-os-rootfs/
+├── usr/
+│   ├── bin/
+│   │   ├── torlis-hosgeldin                     # İlk açılış Karşılama Merkezi (Tkinter)
+│   │   ├── torlis-tools                         # Torlis Araç Kutusu (MX Tools tarzı 25 araçlık merkez)
+│   │   ├── torlis-updater                       # Güncelleme & Paket Merkezi (APT arama + Debian resmi güncelleme)
+│   │   ├── torlis-phone-connect                 # Torlis Telefon Bağlantısı (Wi-Fi KDE Connect + USB ADB + QR)
+│   │   ├── torlis-driver-manager                # Ekran Kartı Sürücü Yöneticisi (NVIDIA DKMS / AMD / Intel)
+│   │   ├── torlis-advanced-settings             # Gelişmiş Ayarlar (Güç, DNS, CPU Mitigations, UFW, Tema)
+│   │   ├── torlis-boot-manager                  # UEFI & GRUB Önyükleme Yöneticisi
+│   │   ├── torlis-cleaner                       # Sistem Temizleyici (APT, journalctl, /tmp, thumbnails)
+│   │   ├── torlis-repair                        # Onarım Merkezi (Tek tıkla servis, DKMS, initramfs, ağ/ses onarımı)
+│   │   ├── torlis-recovery                      # Veri & Sistem Kurtarma Merkezi (GUI dosya kurtarma + chroot onarım)
+│   │   ├── torlis-recovery-cli                  # TTY Konsol Kurtarma Menüsü (rescue/emergency modları için)
+│   │   ├── torlis-panic                         # Acil kurtarma tetikleyicisi (GUI veya TTY kurtarma menüsüne gider)
+│   │   ├── torlis-panic-preview                 # Torlis Kernel Panic ekranı önizleme aracı
+│   │   ├── torlis-installer                     # 3 sekmeli tikli (Yazılım/Oyun/Optimizasyon) kurulum seçici + Calamares
+│   │   ├── torlis-installer-session             # Mavi Kurulum Oturumu yöneticisi (Openbox + Calamares)
+│   │   ├── torlis-recovery-session              # Canlı ISO Kurtarma Oturumu yöneticisi
+│   │   ├── torlis-game-boost                    # CPU/GPU oyun performans modu aç/kapa aracı
+│   │   ├── torlis-flatpak-setup                 # Flathub önerilen uygulama kurucusu (Heroic, Bottles, Discord vb.)
+│   │   ├── torlis-dns                           # Tek tıkla DNS değiştirici (Cloudflare, AdGuard, Quad9, Otomatik)
+│   │   ├── torlis-hw-report                     # Masaüstüne ayrıntılı donanım ve dmesg raporu oluşturucu
+│   │   ├── torlis-wallpaper                     # KDE Plasma duvar kağıdı seçici
+│   │   ├── torlis-store                         # KDE Discover uygulama mağazası başlatıcısı
+│   │   ├── torlis-notify                        # Masaüstü bildirim gönderici
+│   │   ├── torlis-usb-listener                  # USB tak/çıkar ses ve bildirim dinleyicisi
+│   │   ├── torlis-fix-bootlabel                 # Kurulum sonrası UEFI girdisini "Torlis OS" olarak düzenler
+│   │   └── meles-browser                        # MELES Browser 4.0 (gizlilik, reklam engelleyici, Tor modlu tarayıcı)
+│   ├── lib/
+│   │   ├── torlis/
+│   │   │   ├── torlis-boot-mode                 # Live açılışta Kurulum / Kurtarma / KDE Plasma oturum seçici
+│   │   │   ├── torlis-grub-edit                 # /etc/default/grub güvenli düzenleyicisi
+│   │   │   └── torlis-installer-bar             # Kurulum/kurtarma oturumu üst kontrol çubuğu
+│   │   └── x86_64-linux-gnu/calamares/modules/
+│   │       └── torliscustomize/                 # Calamares özel Python modülü (tikli yazılım/oyun/optimizasyon)
+│   └── share/
+│       ├── backgrounds/torlis/                  # 8 özel tasarım duvar kağıdı + mavi kurulum arka planı
+│       ├── plymouth/themes/torlis-boot/         # "Torlis Minimal Dark" CachyOS tarzı saf siyah açılış teması
+│       ├── pixmaps/torlis-logo.png              # Torlis OS resmi logosu
+│       └── xsessions/                           # torlis-installer.desktop & torlis-recovery.desktop
+├── boot/grub/themes/torlis/                     # UEFI/BIOS Boot Menu görünümlü GRUB teması (9-patch çerçeve)
+└── etc/
+    ├── calamares/                               # Calamares markalama (stylesheet.qss, show.qml) ve modül ayarları
+    ├── sysctl.d/99-cachyos-torlis-performance.conf  # RAM, CPU zamanlayıcı ve TCP BBR ağ optimizasyonları
+    ├── environment.d/90-torlis-gaming.conf      # NVIDIA/AMD/Intel GPU shader önbelleği, RADV GPL, Wine ESYNC/FSYNC
+    ├── default/grub.d/99-torlis.cfg             # Kurulum sonrası GRUB Boot Menu temasını koruyan yapılandırma
+    ├── grub.d/45_torlis_bootmenu                # Kurulu GRUB ekranına Kurtarma, UEFI Ayarları, Yeniden Başlat ekler
+    ├── initramfs-tools/scripts/panic/torlis-panic   # Başlatma hatası / Kernel Panic bilgilendirme betiği
+    └── systemd/system/
+        ├── cachyos-cpu-governor.service         # Açılışta CPU Governor ve P-State EPP performans ayarı
+        ├── torlis-boot-mode.service             # Canlı ISO açılış modu yönlendiricisi
+        └── torlis-nvidia-dkms.service           # Çekirdek güncellemesinde NVIDIA DKMS modülü güvenlik kontrolü
