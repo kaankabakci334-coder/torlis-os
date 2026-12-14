@@ -44,17 +44,7 @@ Sistem, ofis yazılımları (LibreOffice), internet tarayıcıları (Firefox, Ch
 Diğer İşletim Sistemleriyle Karşılaştırma
 Aşağıdaki tabloda Torlis OS, bazı popüler işletim sistemleri ile karşılaştırılmıştır:
 
-Özellik	Torlis OS 1.3 (KDE Plasma)	Torlis OS 1.3 (GNOME)	Ubuntu 24.04 LTS	Fedora 41	Linux Mint 22	Windows 11
-Taban	Debian 12	Debian 12	Debian	Rawhide/Fedora	Ubuntu 24.04	Windows NT
-Masaüstü	KDE Plasma	GNOME	GNOME	GNOME	Cinnamon	Windows Shell
-Paket Yöneticisi	APT	APT	APT	DNF	APT	Microsoft Store / EXE
-Canlı Ortam	Evet	Evet	Evet	Evet	Hayır	
-Kurtarma Menüsü	Gelişmiş	Gelişmiş	Sınırlı	Sınırlı	Temel	Windows Kurtarma Ortamı
-Oyun Desteği	Steam, Lutris, Wine, GameMode	Steam, Lutris, Wine, GameMode	Steam, Wine	Steam, Wine	Steam, Wine	Yerel DirectX 12
-Türkçe Arayüz	Varsayılan	Varsayılan	Seçilebilir	Seçilebilir	Seçilebilir	Varsayılan
-Boşta RAM Tüketimi	700 MB - 1 GB	800 MB - 1.1 GB	1.5 GB - 2 GB	1 GB - 1.5 GB	800 MB - 1.2 GB	3 GB - 5 GB
-Lisans	Çoklu (Açık Kaynak)	Çoklu (Açık Kaynak)	Açık Kaynak	Açık Kaynak	Açık Kaynak	Mülkiyetli
-Ücret	Ücretsiz	Ücretsiz	Ücretsiz	Ücretsiz	Ücretsiz	Ücretli
+
 
 Teknik Mimarisi
 Torlis OS, x86_64 (amd64) mimarisi için derlenmiş olup, APT paket yöneticisiyle dpkg tabanlı paketleri kullanır. Sabit diske kurulumu Calamares kurulum sihirbazı ile gerçekleştirilir. Sistem, canlı ortamdan doğrudan diske kopyalanabilen bir squashfs dosya sistemi kullanır.
