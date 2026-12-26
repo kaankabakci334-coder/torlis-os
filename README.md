@@ -157,3 +157,52 @@ sürüm torlis os 1.1-kde-plasma   https://huggingface.co/datasets/qwer324567/to
 | Konsol Kurtarma Menüsü (`torlis-recovery-cli`) | `rescue.target` veya `emergency.target` modunda root hesabı kilitli olsa bile kilitlenmeden çalışan Türkçe terminal kurtarma menüsüdür. |
 | Acil Kurtarma Komutu (`torlis-panic`) | Masaüstünden çalıştırıldığında `torlis-recovery` arayüzünü, grafik ortam yoksa Torlis Kernel Panic bilgi ekranının ardından `torlis-recovery-cli` menüsünü açar. |
 | Onarım Merkezi (`torlis-repair`) | Yarım kalmış APT işlemlerini düzeltme, NVIDIA DKMS yeniden derleme, NetworkManager/PipeWire servislerini yeniden başlatma ve KDE masaüstü düzenini sıfırlama işlemlerini sunar. |
+
+Torlis OS 1.3 XFCE
+
+Torlis OS 1.3 XFCE, Debian 12 (Bookworm) tabanı üzerine geliştirilmiş; düşük bellek tüketimi (~580 MB RAM), yüksek sistem tepkiselliği ve tam kullanıcı kontrolü hedefleyen bir masaüstü Linux dağıtımıdır. Gereksiz arka plan servislerinden arındırılmış yapısı sayesinde hem eski donanımlarda hem de güncel sistemlerde akıcı bir deneyim sunar.
+<img width="1917" height="1004" alt="Ekran görüntüsü 2026-12-26 003938" src="https://github.com/user-attachments/assets/b8eb2c4d-4bcd-4375-a9dc-481f8fcdac8c" />
+
+
+Masaüstü ve Görünüm (XFCE)
+Tema ve Simgeler: Arc-Dark pencere/sistem teması ve Papirus-Dark simge paketiyle tutarlı koyu arayüz.
+Panel ve Menü: Alt kısımda özelleştirilmiş koyu alt panel ve Torlis logolu Whisker Menu uygulama başlatıcısı.
+Pencere ve Terminal: Ekran kenarına sürükleyerek pencere bölme (Aero Snap), pencere gölgeleri ve özelleştirilmiş saydam koyu Torlis Terminal (Ctrl + Alt + T).
+Oturum Yöneticisi: LightDM (lightdm-gtk-greeter) ile hızlı oturum açılışı.
+Duvar Kağıtları: 8 adet özel tasarım duvar kağıdı ve dahili duvar kağıdı seçici.
+
+
+Kurulum ve Kurtarma Altyapısı
+Doğrudan Boot Kurulumu: GRUB önyükleme menüsünden doğrudan grafiksel kurulum sihirbazını (PyQt5) başlatabilir veya tek tıkla canlı masaüstüne geçebilirsiniz.
+C++/Qt5 Kurtarma Menüsü (F5): Açılışta GRUB menüsünden F5 tuşuyla doğrudan girilebilen yerel C++/Qt5 kurtarma ortamı. Paket onarımı, initramfs yenileme, GRUB yeniden kurulumu, kullanıcı verisi yedekleme, SMART disk sağlığı kontrolü ve dahili Root Terminal erişimi sunar.
+Siyah Hata Ekranı: Kritik sistem hatalarında kullanıcıyı doğrudan kurtarma ortamına yönlendiren siyah hata ekranı.
+Açılış Ekranı: Siyah zemin üzerinde altıgen T logolu Plymouth açılış animasyonu.
+<img width="1919" height="1032" alt="Ekran görüntüsü 2026-12-26 162535" src="https://github.com/user-<img width="1915" height="1009" alt="Ekran görüntüsü 2026-12-26 162556" src="https://github.com/user-attachments/assets/900cfdd6-9b22-4f25-abf4-7edf0dde754d" />
+attachments/assets/48e65203-77ca-4bd8-bab8-d5906a3f77c7" /><img width="1919" height="1032" alt="Ekran görüntüsü 2026-12-26 162535" src="https://github.com/user-attachments/assets/57020ea5-c53b-4d72-9bc4-5bf1fc700aa8" />
+
+
+Performans Optimizasyonları
+Bellek ve Takas: zstd sıkıştırmalı zram (%75), düşük vm.swappiness=10 ayarı ve earlyoom bellek koruma servisi.
+İşlemci ve Disk: cpu-performance.service (Performance CPU Governor), NVMe/SSD/HDD için özel I/O zamanlayıcı kuralları (60-torlis-ioschedulers.rules) ve zstd sıkıştırmalı initramfs.
+Ağ ve Süreç Yönetimi: BBR ağ tıkanıklık kontrolü ve ön plandaki masaüstü/ses süreçlerine öncelik veren torlis-auto-nice.service.
+Torlis Performans Merkezi (torlis-perf-center): Canlı RAM/CPU/BBR takibi, tek tıkla güç profili değiştirme, RAM önbelleği temizleme ve XFCE efektlerini açıp kapatma aracı.
+
+Güncelleme Sistemi (GitHub Entegrasyonu)
+Torlis Güncelleme Merkezi (torlis-updater): Güncellemeleri doğrudan https://github.com/kaankabakci334-coder/torlis-os deposundan ve Debian 12 resmi depolarından alır.
+Nasıl Çalışır? Depodaki version.txt dosyasından güncel sürümü okur; packages.txt içinde listelenen .deb paketlerini (torlis-xfce-mod_1.4_all.deb, torlis-test-merkezi_1.0_all.deb vb.) otomatik olarak indirip dpkg ile kurar ve varsa update.sh betiğini uygular.
+Akıllı Bildirim İzleyici (torlis-watchdog-notify): GitHub'da yeni sürüm yayınlandığında, disk doluluğu %85/%95 seviyesine ulaştığında, RAM %90'ı veya işlemci sıcaklığı 85°C'yi geçtiğinde masaüstüne bildirim gönderir.
+
+Dahili Araçlar ve Oyun Desteği
+Torlis Linux Komutları Akademisi (torlis-linux-ogren): 13 kategori ve 70+ komut ile sıfırdan ileri seviyeye uygulamalı Linux komut rehberi.
+Oyun ve Sürücüler: Dahili NVIDIA (DKMS) kurulumu ve Sürücü Yöneticisi, AMD/Intel Mesa Vulkan sürücüleri, GameMode, MangoHud (Shift + F12), Wine/DXVK, Steam ve Lutris uyumluluğu.
+Diğer Araçlar: MELES Browser 4.0 (gizlilik odaklı tarayıcı), Torlis Telefon Bağlantısı (Wi-Fi KDE Connect + USB ADB), Torlis Araç Kutusu ve Torlis Sistem Test Merkezi.
+
+
+
+
+destek 
+Discord Sunucusu: https://discord.gg/rHcmN6AYK
+
+
+
+
