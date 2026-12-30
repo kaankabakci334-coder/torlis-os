@@ -1,0 +1,39 @@
+Package: torlis-test-merkezi
+Version: 1.0
+Architecture: all
+Maintainer: Kaan Kabakci <kaankabakci334-coder@users.noreply.github.com>
+Depends: python3, python3-tk
+Filename: ./torlis-test-merkezi_1.0_all.deb
+Size: 3420
+MD5sum: 56b8f5fc80ea4e80d882fe9fa2422cf5
+SHA1: 36dd733944798167dbe091f62ffadff0adeaeda5
+SHA256: 27d58530312f5027ab62ed777ad5dae345afdcf6d6513e49713ec3f45c8a274b
+Section: utils
+Priority: optional
+Description: Torlis OS Sistem Test Merkezi (GitHub Guncellemesi)
+
+Package: torlis-xfce-mod
+Version: 1.4
+Architecture: all
+Maintainer: Kaan Kabakci <kaankabakci334-coder@users.noreply.github.com>
+Depends: xfce4, xfce4-terminal
+Filename: ./torlis-xfce-mod_1.4_all.deb
+Size: 3260
+MD5sum: 80eba2c41ab720337f13e0e03496b537
+SHA1: d0ac88d008d3dee63303dc83a5ba68649dcaef14
+SHA256: 585b7ca7bad116243c284f564e99b74f4a9c56cd09708fd442d1ebbfc114483d
+Section: x11
+Priority: optional
+Description: Torlis OS Gelismis XFCE Modifikasyon Guncellemesi (Aero Snap, Seffaf Terminal, Modern Panel)
+
+Package: torlis-yilbasi-update
+Version: 1.3
+Architecture: all
+Maintainer: kaankabakci334-coder <kaankabakci334-coder@users.noreply.github.com>
+Filename: ./torlis-yilbasi-update_1.3_all.deb
+Size: 1952
+MD5sum: 0c3ffaa8fa23f998b229cb1591e82208
+SHA1: 501ec5df708f6a5f7c74ef2fa0fe339639640838
+SHA256: d9360dd1983500eea53d17605300a90933ac2c866cdc417cee21d693a845b387
+Description: Torlis OS 1.3 Yilbasi Guncellemesi (Kar Yagisi Efekti)
+
